@@ -1,0 +1,55 @@
+/* ========================================== */
+/* ESTILOS ESPECÍFICOS PARA STATS CARD */
+/* ========================================== */
+
+/* Animación de entrada del card (usa slideUp global de animations.css) */
+.stats-card {
+  animation: slideUp 0.5s ease-out;
+  isolation: isolate;
+}
+
+/* Animación de dibujar línea para sparkline */
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw-line {
+  animation: drawLine 2s ease-out forwards;
+}
+
+/* Efecto shimmer para la barra de progreso */
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent
+  );
+  background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Mejoras para el modo oscuro */
+:is(.dark .stats-card) {
+  background: linear-gradient(
+    to bottom right,
+    hsl(var(--card)),
+    hsl(var(--card) / 0.8)
+  );
+}

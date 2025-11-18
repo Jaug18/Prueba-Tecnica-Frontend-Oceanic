@@ -1,0 +1,130 @@
+/* Estilos premium para los gráficos */
+
+/* IMPORTANTE: Asegurar que los tooltips de Chart.js siempre estén encima de todo */
+div[role="tooltip"],
+.chartjs-tooltip,
+canvas + div {
+  z-index: 99999 !important;
+  position: fixed !important;
+}
+
+/* Contenedor del gráfico */
+.chart-container {
+  position: relative;
+  overflow: visible;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.chart-container:hover {
+  transform: translateY(-2px);
+}
+
+/* Canvas del gráfico */
+.chart-canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.chart-canvas canvas {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+/* Efecto de brillo sutil al hacer hover */
+.chart-wrapper {
+  position: relative;
+}
+
+.chart-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chart-container:hover .chart-wrapper::before {
+  opacity: 1;
+}
+
+/* Animación de pulso para el gráfico circular */
+@keyframes chart-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.chart-wrapper.active {
+  animation: chart-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Mejoras para tooltips personalizados */
+.chartjs-tooltip {
+  opacity: 0;
+  position: absolute;
+  background: rgba(17, 24, 39, 0.96);
+  color: white;
+  border-radius: 10px;
+  padding: 14px 16px;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(59, 130, 246, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+}
+
+.chartjs-tooltip.active {
+  opacity: 1;
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.chartjs-tooltip-key {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 10px;
+  border-radius: 2px;
+}
+
+/* Efecto de resaltado en las barras */
+.chart-bar-highlight {
+  filter: brightness(1.2);
+  transform: scaleY(1.05);
+  transition: all 0.2s ease;
+}
+
+/* Loader para skeleton */
+.chart-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 12px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .chart-skeleton {
+    background: linear-gradient(90deg, #2a2a2a 25%, #1f1f1f 50%, #2a2a2a 75%);
+    background-size: 200% 100%;
+  }
+}

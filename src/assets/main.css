@@ -1,0 +1,64 @@
+@import './base.css';
+@import './animations.css';
+@import './charts.css';
+@import './chart-styles.css';
+@import './stats-card.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Jerarquía de z-index definida */
+/* Header siempre en la capa superior */
+header[class*="sticky"] {
+  background-color: hsl(var(--background)) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 50 !important;
+  position: sticky;
+  isolation: isolate;
+}
+
+/* En modo oscuro también */
+.dark header[class*="sticky"] {
+  background-color: hsl(var(--background)) !important;
+}
+
+/* Sidebar */
+[data-sidebar] {
+  z-index: 40;
+}
+
+/* Tooltips de Chart.js */
+.chartjs-tooltip {
+  z-index: 30 !important;
+}
+
+/* Contenido principal y tarjetas */
+main {
+  z-index: 1;
+  position: relative;
+}
+
+/* Asegurar que las tarjetas y gráficos tengan un z-index menor */
+.chart-container,
+.stats-card,
+[class*="card"],
+[class*="rounded-xl"] {
+  z-index: 1;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Los elementos dentro de las tarjetas */
+.chart-container > *,
+.stats-card > * {
+  z-index: 1;
+}
